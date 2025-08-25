@@ -1,4 +1,5 @@
 # TodoApp
+<img src="image.png" alt="demo-ss" />
 
 To start your Phoenix server:
 

@@ -16,6 +16,7 @@ defmodule TodoAppWeb.Router do
 
   scope "/", TodoAppWeb do
     pipe_through :browser
+    get "/", PageController, :home
 
     live "/todos", TodoLive.Index, :index
     live "/todos/new", TodoLive.Form, :new
