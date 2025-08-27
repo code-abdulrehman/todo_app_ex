@@ -62,32 +62,34 @@ defmodule TodoAppWeb.TodoLive.Form do
   end
 
   def handle_event("save", %{"todo" => todo_params}, socket) do
-    save_todo(socket, socket.assigns.live_action, todo_params)
+    save_todo(socket, todo_params)
   end
 
-  defp save_todo(socket, :edit, todo_params) do
-    case Todos.update_todo(socket.assigns.todo, todo_params) do
-      {:ok, todo} ->
-        {:noreply,
-         socket
-         |> put_flash(:info, "Todo updated successfully")
-         |> push_navigate(to: return_path(socket.assigns.return_to, todo))}
+  defp save_todo(socket, todo_params) do
+    case socket.assigns.live_action do
+      :edit ->
+        case Todos.update_todo(socket.assigns.todo, todo_params) do
+          {:ok, todo} ->
+            {:noreply,
+             socket
+             |> put_flash(:info, "Todo updated successfully")
+             |> push_navigate(to: return_path(socket.assigns.return_to, todo))}
 
-      {:error, %Ecto.Changeset{} = changeset} ->
-        {:noreply, assign(socket, form: to_form(changeset))}
-    end
-  end
+          {:error, %Ecto.Changeset{} = changeset} ->
+            {:noreply, assign(socket, form: to_form(changeset))}
+        end
 
-  defp save_todo(socket, :new, todo_params) do
-    case Todos.create_todo(todo_params) do
-      {:ok, todo} ->
-        {:noreply,
-         socket
-         |> put_flash(:info, "Todo created successfully")
-         |> push_navigate(to: return_path(socket.assigns.return_to, todo))}
+      :new ->
+        case Todos.create_todo(todo_params) do
+          {:ok, todo} ->
+            {:noreply,
+             socket
+             |> put_flash(:info, "Todo created successfully")
+             |> push_navigate(to: return_path(socket.assigns.return_to, todo))}
 
-      {:error, %Ecto.Changeset{} = changeset} ->
-        {:noreply, assign(socket, form: to_form(changeset))}
+          {:error, %Ecto.Changeset{} = changeset} ->
+            {:noreply, assign(socket, form: to_form(changeset))}
+        end
     end
   end
 

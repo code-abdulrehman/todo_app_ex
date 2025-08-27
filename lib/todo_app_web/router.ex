@@ -24,6 +24,13 @@ defmodule TodoAppWeb.Router do
 
     live "/todos/:id", TodoLive.Show, :show
     live "/todos/:id/show/edit", TodoLive.Show, :edit
+
+    live "/tasks", TaskLive.Index, :index
+    live "/tasks/new", TaskLive.Form, :new
+    live "/tasks/:id/edit", TaskLive.Form, :edit
+    live "/tasks/:id", TaskLive.Show, :show
+
+    live "/books", BookLive.Index, :index
   end
 
 
