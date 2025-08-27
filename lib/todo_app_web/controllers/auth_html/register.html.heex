@@ -1,0 +1,67 @@
+<Layouts.app flash={@flash}>
+  <div class="flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-4">
+      <div>
+        <h2 class="mt-6 text-center text-3xl font-extrabold ">
+          Create your account
+        </h2>
+        <p class="mt-2 text-center text-sm text-secondary">
+          Or
+          <.link navigate={~p"/auth/login"} class="font-medium text-primary hover:text-primary-500">
+            sign in to your existing account
+          </.link>
+        </p>
+      </div>
+      <.form for={%{}} action={~p"/auth/register"} method="post" class="mt-8 space-y-6">
+        <div class="rounded-md shadow-sm -space-y-px">
+          <div>
+            <.input
+              type="text"
+              name="user[username]"
+              value=""
+              label="Username"
+              placeholder="Choose a username"
+              required
+              />
+          </div>
+          <div>
+            <.input
+              type="email"
+              name="user[email]"
+              value=""
+              label="Email address"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+          <div>
+            <.input
+              type="password"
+              name="user[password]"
+              value=""
+              label="Password"
+              placeholder="Choose a password"
+              required
+            />
+          </div>
+          <div>
+            <.input
+              type="password"
+              name="user[password_confirmation]"
+              value=""
+              label="Confirm Password"
+              placeholder="Confirm your password"
+              required
+            />
+          </div>
+        </div>
+
+        <div>
+          <.button type="submit" variant="primary">
+            Create account
+          </.button>
+        </div>
+      </.form>
+    </div>
+  </div>
+</Layouts.app> 

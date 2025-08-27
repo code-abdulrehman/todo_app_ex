@@ -124,6 +124,7 @@ defmodule TodoAppWeb.BookLive.Index do
 
   def render(assigns) do
     ~H"""
+    <Layouts.app flash={@flash}>
     <div class="max-w-screen-md mx-auto p-4">
       <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold">Books</h1>
@@ -160,7 +161,7 @@ defmodule TodoAppWeb.BookLive.Index do
               </td>
               <td><%= book.name %></td>
               <td><%= book.author %></td>
-              <td>$<%= Decimal.to_string(Decimal.round(book.price, 2)) %></td>
+              <td><b>$</b><%= Decimal.to_string(Decimal.round(book.price, 2)) %></td>
               <td><%= book.published_on %></td>
               <td><%= book.sales %></td>
               <td class="flex gap-2">
@@ -304,6 +305,7 @@ defmodule TodoAppWeb.BookLive.Index do
         </div>
       </.modal>
     </div>
+    </Layouts.app>
     """
   end
 end

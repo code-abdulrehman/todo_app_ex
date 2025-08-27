@@ -8,20 +8,56 @@ defmodule TodoAppWeb.Router do
     plug :put_root_layout, html: {TodoAppWeb.Layouts, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers
+    plug :put_current_user
+  end
+
+  pipeline :ensure_auth do
+    plug :ensure_authenticated
   end
 
   pipeline :api do
     plug :accepts, ["json"]
   end
 
+  defp put_current_user(conn, _opts) do
+    current_user = get_session(conn, :current_user)
+    assign(conn, :current_user, current_user)
+  end
+
+  defp ensure_authenticated(conn, _opts) do
+    if get_session(conn, :current_user) do
+      conn
+    else
+      conn
+      |> put_flash(:error, "You must be logged in to access this page.")
+      |> redirect(to: "/auth/login")
+      |> halt()
+    end
+  end
+
+    # Public routes (no authentication required)
   scope "/", TodoAppWeb do
     pipe_through :browser
+
     get "/", PageController, :home
+
+    # Authentication routes
+    get "/auth/login", AuthController, :login
+    post "/auth/login", AuthController, :login_post
+    get "/auth/register", AuthController, :register
+    post "/auth/register", AuthController, :register_post
+    get "/auth/logout", AuthController, :logout
+  end
+
+  # Protected routes (authentication required)
+  scope "/", TodoAppWeb do
+    pipe_through [:browser, :ensure_auth]
+
+    live "/password-gen", PasswordGen
 
     live "/todos", TodoLive.Index, :index
     live "/todos/new", TodoLive.Form, :new
     live "/todos/:id/edit", TodoLive.Form, :edit
-
     live "/todos/:id", TodoLive.Show, :show
     live "/todos/:id/show/edit", TodoLive.Show, :edit
 
@@ -31,6 +67,11 @@ defmodule TodoAppWeb.Router do
     live "/tasks/:id", TaskLive.Show, :show
 
     live "/books", BookLive.Index, :index
+
+    live "/users", UserLive.Index, :index
+    live "/users/new", UserLive.Form, :new
+    live "/users/:id/edit", UserLive.Form, :edit
+    live "/users/:id", UserLive.Show, :show
   end
 
 
