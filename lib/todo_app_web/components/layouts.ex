@@ -54,23 +54,11 @@ defmodule TodoAppWeb.Layouts do
             <.link navigate={~p"/books"} class="btn btn-ghost">Books</.link>
           </li>
           <li>
+            <.link navigate={~p"/links"} class="btn btn-ghost">Links</.link>
+          </li>
+          <li>
             <.theme_toggle />
           </li>
-          <%= if Map.get(assigns, :current_user) do %>
-            <li>
-              <span class="text-sm">Welcome, <%= Map.get(assigns, :current_user).username %></span>
-            </li>
-            <li>
-              <.link navigate={~p"/auth/logout"} class="btn btn-outline btn-sm">Logout</.link>
-            </li>
-          <% else %>
-            <li>
-              <.link navigate={~p"/auth/login"} class="btn btn-primary btn-sm">Login</.link>
-            </li>
-            <li>
-              <.link navigate={~p"/auth/register"} class="btn btn-outline btn-sm">Register</.link>
-            </li>
-          <% end %>
         </ul>
       </div>
     </header>
