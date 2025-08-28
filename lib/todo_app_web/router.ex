@@ -14,18 +14,35 @@ defmodule TodoAppWeb.Router do
     plug :accepts, ["json"]
   end
 
+  # All routes (no authentication required)
   scope "/", TodoAppWeb do
     pipe_through :browser
+
     get "/", PageController, :home
+
+    # Short URL redirect route (public access)
+    get "/lk/:short_url", PageController, :redirect_short_url
+
+    live "/password-gen", PasswordGen
 
     live "/todos", TodoLive.Index, :index
     live "/todos/new", TodoLive.Form, :new
     live "/todos/:id/edit", TodoLive.Form, :edit
-
     live "/todos/:id", TodoLive.Show, :show
     live "/todos/:id/show/edit", TodoLive.Show, :edit
-  end
 
+    live "/tasks", TaskLive.Index, :index
+    live "/tasks/new", TaskLive.Form, :new
+    live "/tasks/:id/edit", TaskLive.Form, :edit
+    live "/tasks/:id", TaskLive.Show, :show
+
+    live "/books", BookLive.Index, :index
+
+    live "/links", LinkLive.Index, :index
+    live "/links/new", LinkLive.Form, :new
+    live "/links/:id/edit", LinkLive.Form, :edit
+    live "/links/:id", LinkLive.Show, :show
+  end
 
   # Other scopes may use custom stacks.
   # scope "/api", TodoAppWeb do

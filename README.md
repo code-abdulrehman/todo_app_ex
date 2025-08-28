@@ -9,13 +9,15 @@ To start your Phoenix server:
 Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
 
 
--    `iex -S mix phx.server`,
+-     iex -S mix phx.server
 
--     `mix setup`
+-     mix setup
 
--     `mix phx.gen.live Todos Todo todos title:string description:text completed:boolean`
+-     mix phx.gen.live Todos Todo todos title:string description:text completed:boolean
 
--     `mix ecto.migrate`
+-     mix phx.gen.live Todos Todo todos name:string org_url:text short_url:text
+
+-     mix ecto.migrate
 
 
 

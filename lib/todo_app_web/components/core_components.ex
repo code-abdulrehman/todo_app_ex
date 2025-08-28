@@ -469,4 +469,60 @@ defmodule TodoAppWeb.CoreComponents do
   def translate_errors(errors, field) when is_list(errors) do
     for {^field, {msg, opts}} <- errors, do: translate_error({msg, opts})
   end
+
+  @doc """
+  Renders a modal dialog.
+
+  ## Example
+
+      <.modal id="my-modal" show={@show_modal}>
+        <div>Your modal content here</div>
+      </.modal>
+
+  ## Options
+
+    * `:id` - The DOM id for the modal (required)
+    * `:show` - Boolean to control modal visibility (default: false)
+    * `:on_cancel` - JS command to run when modal is dismissed (default: hide modal)
+    * `:rest` - Any additional assigns for the modal
+
+  """
+  attr :id, :string, required: true
+  attr :show, :boolean, default: false
+  attr :on_cancel, :any, default: nil
+  attr :rest, :global, doc: "Additional attributes for the modal"
+  slot :inner_block, required: true
+
+  def modal(assigns) do
+    assigns =
+      assign_new(assigns, :on_cancel, fn ->
+        JS.exec("phx-remove", to: "##{assigns.id}")
+      end)
+
+    ~H"""
+    <div
+      id={@id}
+      class={"fixed inset-0 z-50 flex items-center justify-center backdrop-blur-xs transition-opacity #{if @show, do: "block", else: "hidden"}"}
+      phx-remove={@on_cancel}
+      {@rest}
+    >
+      <div
+        class="rounded-lg shadow-lg max-w-lg w-full p-6 relative animate-fade-in bg-base-100"
+        phx-click-away={@on_cancel}
+        phx-window-keydown={@on_cancel}
+        phx-key="escape"
+      >
+        <button
+          type="button"
+          class="absolute top-2 right-2 text-gray-400 hover:text-gray-600"
+          phx-click={@on_cancel}
+          aria-label="Close"
+        >
+          <span aria-hidden="true">ESC</span>
+        </button>
+        <%= render_slot(@inner_block) %>
+      </div>
+    </div>
+    """
+  end
 end
